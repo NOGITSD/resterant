@@ -1,0 +1,2 @@
+const API=import.meta.env.VITE_API_URL||'http://localhost:5000'
+export async function me(){const t=localStorage.getItem('token');const r=await fetch(`${API}/api/auth/me`,{headers:{Authorization:`Bearer ${t}`}});return r.json()}

@@ -1,0 +1,2 @@
+const users=new Map()
+export default{async findById(id){return users.get(id)||null},async findOne(q){for(const u of users.values()){if(Object.keys(q).every(k=>u[k]===q[k]))return u}return null},async create(data){const id='u_'+Math.random().toString(36).slice(2,9);const user={id,role:'customer',...data};users.set(id,user);return user}}

@@ -1,0 +1,2 @@
+import React from 'react'
+export default function Login(){const googleLogin=()=>{const api=import.meta.env.VITE_API_URL||'http://localhost:5000';window.location.href=api+'/auth/google'};return(<section><h2>เข้าสู่ระบบ</h2><button className='btn' onClick={googleLogin}>เข้าสู่ระบบด้วย Google</button></section>)}

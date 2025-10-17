@@ -1,0 +1,1 @@
+export const menus=[{id:'m1',name:'กะเพราไก่',description:'เผ็ดหอมใบกะเพรา',price:55},{id:'m2',name:'ผัดไทยกุ้งสด',description:'เส้นเหนียวนุ่ม',price:75},{id:'m3',name:'ข้าวมันไก่',description:'น้ำจิ้มเต้าเจี้ยว',price:50}]

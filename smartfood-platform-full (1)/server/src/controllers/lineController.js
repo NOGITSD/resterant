@@ -1,0 +1,4 @@
+import{pushText,calcPoints}from'../services/lineService.js'
+import PointLog from'../models/PointLog.js'
+export async function linkAccount(req,res){const{lineId}=req.body;if(!lineId)return res.status(400).json({error:'lineId required'});res.json({ok:true,message:'Linked LINE ID',lineId})}
+export async function addPoints(req,res){const{lineId,amount}=req.body;if(!lineId||!amount)return res.status(400).json({error:'lineId & amount required'});const points=calcPoints(amount);try{await pushText(lineId,`คุณได้รับ ${points} แต้ม จากยอด ${amount} บาท 🎉`)}catch(e){}await PointLog.add({lineId,amount,points,source:'web-order'});res.json({ok:true,pointsAdded:points})}

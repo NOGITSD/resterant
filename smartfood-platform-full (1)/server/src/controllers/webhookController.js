@@ -1,0 +1,2 @@
+import Order from'../models/Order.js'
+export async function paymentWebhook(req,res){const{orderId,status}=req.body;if(!orderId)return res.status(400).json({error:'orderId required'});const updated=await Order.update(orderId,{status:status||'paid'});res.json({ok:true,order:updated})}

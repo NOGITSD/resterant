@@ -1,0 +1,2 @@
+const payments=new Map()
+export default{async create({orderId,method,amount,status,meta}){const id='pay_'+Math.random().toString(36).slice(2,9);const p={id,orderId,method,amount,status,meta,createdAt:new Date().toISOString()};payments.set(id,p);return p}}

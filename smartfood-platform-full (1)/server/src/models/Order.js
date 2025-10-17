@@ -1,0 +1,2 @@
+const orders=new Map()
+export default{async create({userId,name,phone,address,items,total}){const orderId='ORD-'+Date.now();const order={orderId,userId,name,phone,address,items,total,status:'pending',createdAt:new Date().toISOString()};orders.set(orderId,order);return order},async list(){return Array.from(orders.values())},async listByUser(userId){return Array.from(orders.values()).filter(o=>o.userId===userId)},async get(orderId){return orders.get(orderId)||null},async update(orderId,patch){const o=orders.get(orderId);if(!o)return null;Object.assign(o,patch);return o}}

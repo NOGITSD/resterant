@@ -1,0 +1,3 @@
+import React,{useEffect,useState}from'react'
+import{fetchMenus}from'../api/menuApi'
+export default function MenuPage(){const[menus,setMenus]=useState([]);useEffect(()=>{fetchMenus().then(setMenus).catch(console.error)},[]);return(<section><h2>เมนูอาหาร</h2><div className='grid'>{menus.map(m=> <div key={m._id||m.id} className='card'><h3>{m.name}</h3><p>{m.description}</p><strong>{m.price} บาท</strong></div>)}</div></section>)}

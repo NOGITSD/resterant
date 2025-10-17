@@ -1,0 +1,3 @@
+import React,{useEffect,useState}from'react'
+import{adminGetOrders}from'../api/orderApi'
+export default function AdminDashboard(){const[orders,setOrders]=useState([]);useEffect(()=>{adminGetOrders().then(setOrders).catch(console.error)},[]);return(<section><h2>หลังบ้าน: คำสั่งซื้อ</h2><table className='table'><thead><tr><th>Order</th><th>ชื่อ</th><th>ยอด</th><th>สถานะ</th></tr></thead><tbody>{orders.map(o=>(<tr key={o.orderId}><td>{o.orderId}</td><td>{o.name}</td><td>{o.total}</td><td>{o.status}</td></tr>))}</tbody></table></section>)}
